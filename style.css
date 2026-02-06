@@ -1,0 +1,76 @@
+:root{
+  --bg1: #ffd1dc;
+  --bg2: #ff9aa2;
+  --accent: #ff4d6d;
+  --muted: #ffdbe1;
+  --white: #fffafc;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: radial-gradient(ellipse at 10% 20%, var(--bg1) 0%, transparent 30%),
+              linear-gradient(135deg,var(--bg2), #fff 70%);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;
+  overflow:hidden;
+}
+.stage{width:100%;max-width:900px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+  border-radius:20px;padding:3rem;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+.question{font-size:clamp(1.6rem,3.5vw,2.8rem);color:#b30b2d;margin:0 0 1.6rem;font-weight:700}
+.buttons{display:flex;gap:1rem;justify-content:center;align-items:center}
+.btn{padding:0.8rem 1.6rem;border-radius:999px;border:none;font-weight:700;cursor:pointer;
+  transform-origin:center;transition:transform .15s ease, box-shadow .15s ease;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.btn:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+.yes{background:linear-gradient(90deg,var(--accent),#ff2561);color:var(--white)}
+.no{background:transparent;color:#b30b2d;border:2px solid rgba(179,11,45,0.12)}
+
+.celebrate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:linear-gradient(180deg, rgba(255,192,203,0.06), rgba(255,182,193,0.06));z-index:40}
+.celebrate.hidden{display:none}
+#confettiCanvas{position:absolute;inset:0;pointer-events:none}
+.message{font-size:clamp(2rem,5vw,4rem);color:#7b0322;font-weight:800;text-align:center;z-index:50}
+.message .sub{font-size:1.25rem;color:#ff4d6d;margin-top:.5rem;font-weight:600}
+
+/* message entrance and pulse */
+.message{animation:msgPop 700ms cubic-bezier(.2,.9,.2,1) both}
+@keyframes msgPop{
+  0%{transform:scale(.6);opacity:0}
+  60%{transform:scale(1.06);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+.message.pulse{animation:msgPulse 1.6s ease-in-out infinite}
+@keyframes msgPulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.02)}
+  100%{transform:scale(1)}
+}
+
+/* emoji burst */
+.emoji-burst{position:absolute;inset:0;pointer-events:none;z-index:60}
+.emoji{position:absolute;will-change:transform,opacity;display:inline-block;opacity:0;font-size:24px;transform-origin:center center}
+@keyframes emojiPop{
+  0%{transform:translateY(0) scale(0); opacity:0}
+  15%{transform:translateY(-6px) scale(1.25); opacity:1}
+  100%{transform:translateY(-120vh) scale(1); opacity:0}
+}
+
+/* floating hearts already defined; ensure hearts are behind message */
+.floating-hearts{z-index:45}
+
+
+.floating-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.floating-hearts .heart{position:absolute;width:18px;height:18px;background:linear-gradient(45deg,#ff6b92,#ff2d68);transform:rotate(45deg);
+  top:100%;left:50%;border-radius:3px;opacity:0.9}
+.floating-hearts .heart:before,.floating-hearts .heart:after{content:'';position:absolute;width:18px;height:18px;background:inherit;border-radius:50%;}
+.floating-hearts .heart:before{top:-9px;left:0}
+.floating-hearts .heart:after{left:9px;top:0}
+
+/* small responsiveness */
+@media (max-width:480px){
+  .card{padding:2rem;border-radius:16px}
+  .buttons{flex-direction:column}
+}
